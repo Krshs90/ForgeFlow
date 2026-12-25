@@ -48,14 +48,6 @@ export function generateMultiRepoTomlFile(
         tomlLines.push(`  "git push -u origin Feature/${jiraKey};",`);
 
         
-        if (repo.analysis.type === "Python") {
-            tomlLines.push(`  "git clone -b python https://oauth2:$GIT_TOKEN@gitlab.verizon.com/nts-falcon/projects/genai/inspire-core/ekb-testing/shift-left-agent shift-left-agent;",`);
-            tomlLines.push(`  "Copy-Item -Recurse -Force shift-left-agent/.github ./;",`);
-            tomlLines.push(`  "Copy-Item -Recurse -Force shift-left-agent/.vscode ./;",`);
-            tomlLines.push(`  "Remove-Item -Recurse -Force shift-left-agent;",`);
-        }
-
-        
         tomlLines.push(`  "try { Move-Item -Force -Path \\"$HOME/Downloads/${jiraKey}_${repoName}.env\\" -Destination \\"dev.env\\" -ErrorAction Stop } catch { };",`);
         tomlLines.push(`  "try { Move-Item -Force -Path \\"$HOME/Downloads/${jiraKey}_${repoName}.md\\" -Destination \\".\\" -ErrorAction Stop } catch { };",`);
 
@@ -64,7 +56,7 @@ export function generateMultiRepoTomlFile(
             tomlLines.push(`  "try { $PYTHON_VERSION = & $LATEST_PYTHON -c 'import sys; print(\\"{}.{}\\".format(sys.version_info.major, sys.version_info.minor))' } catch { };",`);
             tomlLines.push(`  "if (-not (Test-Path venv)) { & $LATEST_PYTHON -m venv venv };",`);
             tomlLines.push(`  "& venv/Scripts/pip install poetry;",`);
-            tomlLines.push(`  "$env:http_proxy=\\"http://desktop.proxy.vzwcorp.com:5150\\"; $env:https_proxy=\\"http://desktop.proxy.vzwcorp.com:5150\\"; & venv/Scripts/poetry install;",`);
+            tomlLines.push(`  "& venv/Scripts/poetry install;",`);
         }
 
         
